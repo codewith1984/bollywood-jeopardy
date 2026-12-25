@@ -1,7 +1,13 @@
 import { EASY_CLUES } from '../src/data/easy'
 import { MEDIUM_CLUES } from '../src/data/medium'
 import { HARD_CLUES } from '../src/data/hard'
+import { NEW_EASY, NEW_HARD, NEW_MEDIUM } from '../src/data/newClues'
 import { CATEGORIES, CATEGORY_MAP } from '../src/data/categories'
+
+/** Full live banks (base + newClues), matching getCluesForDifficulty. */
+const EASY_BANK = [...EASY_CLUES, ...NEW_EASY] as const
+const MEDIUM_BANK = [...MEDIUM_CLUES, ...NEW_MEDIUM] as const
+const HARD_BANK = [...HARD_CLUES, ...NEW_HARD] as const
 import { buildBoard } from '../src/game/buildBoard'
 import {
   applyClueAwards,

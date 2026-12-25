@@ -116,7 +116,7 @@ export const CLUE_HINTS: Readonly<Record<string, string>> = {
   'e-pair-300-b': 'Spy + agent 2011 smash',
   'e-pair-400-a': 'Mughal court historical pair',
   'e-pair-400-b': 'Mumbai rap dream pair',
-  'e-pair-500-a': 'Tramp + heroine 1950s pair era',
+  'e-pair-500-a': 'Tramp + heroine golden-age pair era',
   'e-pair-500-b': 'Real-life triangle drama of 1981',
 
   // —— easy places ——
@@ -217,7 +217,7 @@ export const CLUE_HINTS: Readonly<Record<string, string>> = {
   'm-songs-200-a': 'Bunny travel montage track',
   'm-songs-200-b': 'Jordan rock-film rebellion anthem',
   'm-songs-200-c': 'Toilet-paper black comedy',
-  'm-songs-300-a': 'Akbar court Sufi whirling',
+  'm-songs-300-a': 'Mughal court Sufi whirling',
   'm-songs-300-b': 'Small-town arranged marriage; weight-loss bet',
   'm-songs-300-c': 'Shahid twins; Vishal Bhardwaj',
   'm-songs-400-a': 'Sridevi English-class comeback',
@@ -292,7 +292,7 @@ export const CLUE_HINTS: Readonly<Record<string, string>> = {
   'm-aw-100-b': 'Same “Jai Ho” Oscar film',
   'm-aw-200-a': 'Same Queen actress',
   'm-aw-200-b': 'Same village-cricket nominee',
-  'm-aw-300-a': 'Same Gandhi costume Oscar',
+  'm-aw-300-a': 'Same Attenborough biopic costume Oscar',
   'm-aw-300-b': 'Same sound-mixing Oscar film',
   'm-aw-400-a': 'Same Court (2014) director',
   'm-aw-400-b': 'Phogat sisters awards-sweep film',
@@ -309,7 +309,7 @@ export const CLUE_HINTS: Readonly<Record<string, string>> = {
   'm-pair-400-a': '“Ramaiya vastavaiya” tramp film',
   'm-pair-400-b': 'Jai–Veeru multi-starrer couple on the side',
   'm-pair-500-a': 'Poet + Gulab; Guru Dutt classic',
-  'm-pair-500-b': 'Guide / Rosie spiritual romance',
+  'm-pair-500-b': 'Dev Anand–Waheeda spiritual romance',
 
   // —— medium places ——
   'm-place-100-a': 'Durga Puja thriller city',
@@ -357,7 +357,7 @@ export const CLUE_HINTS: Readonly<Record<string, string>> = {
   'm-dance-400-a': 'Choreographer who directed SRK meta hit',
   'm-dance-400-b': 'Madhuri 1988 count-out dance film',
   'm-dance-500-a': 'RRR Oscar dance choreographer',
-  'm-dance-500-b': 'Madhuri–Aishwarya dandiya in Devdas-era film',
+  'm-dance-500-b': 'Madhuri–Aishwarya dandiya in Bhansali courtesan epic',
 
   // —— new medium ——
   'm-new-01': 'UPSC struggle; real exam-fail story',
@@ -372,6 +372,18 @@ export const CLUE_HINTS: Readonly<Record<string, string>> = {
   'm-new-10': 'Same UPSC struggle National Award film',
   'm-new-11': 'Ranbir–Alia fantasy; blue-orange love song film',
   'm-new-12': 'Chanderi ghost rules; first film before sequel',
+  'm-new-13': 'Ayushmann; caste-crime rural case',
+  'm-new-14': 'Mumbai rap dream; “apna time” anthem film',
+  'm-new-15': 'Meta reincarnation musical; unfinished-film line',
+  'm-new-16': 'Solo Europe trip after wedding cancel',
+  'm-new-17': 'Engineering hostel; “Aal izz well” year',
+  'm-new-18': 'RRR dance that won the Oscar',
+  'm-new-19': 'Danny Boyle; Mumbai quiz kid Best Picture',
+  'm-new-20': 'Ranbir–Deepika first lead romance together',
+  'm-new-21': 'Wrong dabba city; dabbawala network',
+  'm-new-22': 'Lottery ticket; Circuit + Baburao origin film',
+  'm-new-23': 'Jordan rock-star album composer',
+  'm-new-24': '100 years of Hindi cinema anthology (2013)',
 
   // —— hard films ——
   'h-films-100-a': 'Same Jai–Veeru–Gabbar classic',
@@ -387,14 +399,14 @@ export const CLUE_HINTS: Readonly<Record<string, string>> = {
 
   // —— hard songs ——
   'h-songs-100-a': 'Poet-lyricist of the train-top hit',
-  'h-songs-100-b': 'Pancham; Aandhi classic',
+  'h-songs-100-b': 'RD; political-romance classic with Suchitra',
   'h-songs-200-a': 'Rajesh Khanna; Rafi/Kishore dual versions film',
   'h-songs-200-b': 'Gulzar; seasonal title film',
   'h-songs-300-a': 'Madhuri count-out breakthrough film',
   'h-songs-300-b': 'Same lakeside “Pushpa” film',
   'h-songs-400-a': 'Baiju Bawra classical male voice',
-  'h-songs-400-b': 'Same Aandhi political romance film',
-  'h-songs-500-a': 'Same Aandhi lyricist',
+  'h-songs-400-b': 'Same political-romance film with Suchitra lead',
+  'h-songs-500-a': 'Same political-romance lyricist',
   'h-songs-500-b': 'Umbrella in rain; tramp classic',
 
   // —— hard dialogues ——
@@ -418,7 +430,7 @@ export const CLUE_HINTS: Readonly<Record<string, string>> = {
   'h-stars-300-b': 'Bhansali’s drunken aristocrat 2002',
   'h-stars-400-a': 'Same “khush hua” villain',
   'h-stars-400-b': 'Deaf-blind Michelle actress',
-  'h-stars-500-a': 'Guide / Rosie male lead',
+  'h-stars-500-a': 'Dev Anand as Raju the tourist guide',
   'h-stars-500-b': 'Phoolan Devi actress',
 
   // —— hard craft ——
@@ -426,7 +438,7 @@ export const CLUE_HINTS: Readonly<Record<string, string>> = {
   'h-craft-100-b': 'Mughal epic’s sole big director name',
   'h-craft-200-a': 'Gabbar multi-starrer director',
   'h-craft-200-b': '“Mere paas maa hai” director',
-  'h-craft-300-a': 'Anand / Hrishi-da soft classic director',
+  'h-craft-300-a': 'Anand soft classic; “da” nickname director',
   'h-craft-300-b': 'Othello-UP adaptation director',
   'h-craft-400-a': 'Apu’s first journey director',
   'h-craft-400-b': 'Bandit Queen director',
@@ -438,7 +450,7 @@ export const CLUE_HINTS: Readonly<Record<string, string>> = {
   'h-dec-100-b': 'Turn of the ’60s Anarkali epic',
   'h-dec-200-a': 'Late-’50s poet classic',
   'h-dec-200-b': 'Early-’70s Babumoshai film',
-  'h-dec-300-a': 'Mid-’60s Guide year',
+  'h-dec-300-a': 'Mid-’60s Dev Anand–Waheeda spiritual film year',
   'h-dec-300-b': 'Early-’70s courtesan classic year',
   'h-dec-400-a': 'End of ’50s Guru Dutt color film',
   'h-dec-400-b': 'Same late-’50s as Pyaasa’s neighbor years',
@@ -455,7 +467,7 @@ export const CLUE_HINTS: Readonly<Record<string, string>> = {
   'h-dance-400-a': 'V. Shantaram classical dance heroine',
   'h-dance-400-b': 'Helen; bus/cabaret fire number film',
   'h-dance-500-a': 'Cabaret icon of original Don item',
-  'h-dance-500-b': 'Hindi title of Kadhalan dance storm',
+  'h-dance-500-b': 'Hindi title of the Tamil dance storm with Prabhu Deva',
 
   // —— hard awards ——
   'h-awards-100-a': 'Village cricket foreign-language nominee',
@@ -472,7 +484,7 @@ export const CLUE_HINTS: Readonly<Record<string, string>> = {
   // —— hard pairings ——
   'h-pair-100-a': '1951 tramp classic pair film',
   'h-pair-100-b': '1957 poet drama pair film',
-  'h-pair-200-a': '1965 Guide pair film',
+  'h-pair-200-a': '1965 Dev Anand–Waheeda spiritual pair film',
   'h-pair-200-b': '1960 court epic pair film',
   'h-pair-300-a': '1981 triangle with poetry and dance',
   'h-pair-300-b': '“Roop tera mastana” era pair film',
@@ -483,7 +495,7 @@ export const CLUE_HINTS: Readonly<Record<string, string>> = {
 
   // —— hard places ——
   'h-place-100-a': 'Ray’s Apu language',
-  'h-place-100-b': 'Guide’s desert-ish spiritual state',
+  'h-place-100-b': 'Dev Anand guide film’s desert-ish spiritual state',
   'h-place-200-a': 'Masaan ghat city',
   'h-place-200-b': 'Haider conflict region',
   'h-place-300-a': 'Omkara hinterland state',
@@ -503,7 +515,7 @@ export const CLUE_HINTS: Readonly<Record<string, string>> = {
   'h-com-400-a': 'Earnest photographer in the 1983 satire',
   'h-com-400-b': 'Photographers’ magazine name in that satire',
   'h-com-500-a': 'Mehmood music teacher vs Sunil Dutt',
-  'h-com-500-b': 'Shy hero + Basu Chatterjee middle cinema',
+  'h-com-500-b': 'Shy hero + middle-cinema director of Rajnigandha era',
 
   // —— hard sports ——
   'h-sp-100-a': 'Hurdles + water jump before outlaw turn',
@@ -513,16 +525,16 @@ export const CLUE_HINTS: Readonly<Record<string, string>> = {
   'h-sp-300-a': 'Madhavan coach; ring sport',
   'h-sp-300-b': 'Not Farhan — women’s hockey film director',
   'h-sp-400-a': 'Young bowler can’t hear well',
-  'h-sp-400-b': '1948 Olympic hockey gold dramatized',
+  'h-sp-400-b': '1948 Olympic hockey title run; Akshay film',
   'h-sp-500-a': 'Hockey player biopic after bullet injury',
   'h-sp-500-b': 'Boxing coach Adi actor',
 
   // —— hard music directors ——
   'h-md-100-a': 'Mughal court music legend',
-  'h-md-100-b': 'Pyaasa + Kaagaz composer (father of Pancham)',
-  'h-md-200-a': 'Guide soundtrack composer',
+  'h-md-100-b': 'Pyaasa + Kaagaz composer (RD’s father)',
+  'h-md-200-a': 'Dev Anand–Waheeda spiritual film soundtrack',
   'h-md-200-b': 'R.D. Burman’s popular nickname',
-  'h-md-300-a': 'Aandhi / many ’70s hits as “Pancham”',
+  'h-md-300-a': 'Political-romance ’70s hits; RD nickname era',
   'h-md-300-b': 'QSQT brother duo',
   'h-md-400-a': 'Baiju Bawra classical soundtrack',
   'h-md-400-b': 'Haider songs; also directed it',
@@ -540,6 +552,38 @@ export const CLUE_HINTS: Readonly<Record<string, string>> = {
   'h-new-08': 'Lagaan desert shoot near this Kutch city',
   'h-new-09': 'Masterji of Madhuri’s count-out dance',
   'h-new-10': 'Amar Akbar Anthony composer duo',
+  'h-new-11': 'Bimal Roy; farmer becomes city rickshaw-puller',
+  'h-new-12': 'Lata classic; haunted-woman thriller 1964',
+  'h-new-13': 'Kaagaz Ke Phool; “waqt ne kiya” poet',
+  'h-new-14': 'Umrao Jaan thumri; Asha classic',
+  'h-new-15': 'Sholay dacoit; body-count question',
+  'h-new-16': 'Masked vigilante; “baap lagte hain” line film',
+  'h-new-17': 'Sholay’s khaki-clad dacoit actor',
+  'h-new-18': 'Method legend; “Tragedy King” title',
+  'h-new-19': 'Apu’s village debut director',
+  'h-new-20': 'Ankur–Nishant–Manthan parallel director',
+  'h-new-21': 'Sholay writer pair (two names)',
+  'h-new-22': 'Nargis mother-of-the-nation epic year',
+  'h-new-23': 'Guru Dutt poet classic year',
+  'h-new-24': 'Dev Anand–Waheeda spiritual film year',
+  'h-new-25': 'Helen cabaret; “piya tu” bus number film',
+  'h-new-26': 'Twin sisters swap; Hema dual-role classic',
+  'h-new-27': '1992 honorary Oscar Indian master',
+  'h-new-28': 'First Phalke; studio-era actress',
+  'h-new-29': 'Rajesh–Sharmila train romance 1969',
+  'h-new-30': 'Poet Vijay + Gulab; Guru Dutt classic',
+  'h-new-31': 'Apu’s home state',
+  'h-new-32': 'Sholay thakur’s village name',
+  'h-new-33': 'Botany professor mix-up; soft classic director',
+  'h-new-34': 'Gol Maal shy hero with fake moustache',
+  'h-new-35': 'Flying Sikh biopic subject',
+  'h-new-36': 'Lagaan village vs British wager sport',
+  'h-new-37': 'Gabbar multi-starrer soundtrack composer',
+  'h-new-38': 'Aradhana hit; “roop tera” composer (father)',
+  'h-new-39': 'Mughal court epic; Anarkali actress',
+  'h-new-40': 'Lakeside Rajesh Khanna; “I hate tears” film',
+  'h-new-41': 'Courtesan classic; “chalte chalte” thumri film',
+  'h-new-42': 'Cop crisis classic 1983; parallel director',
 }
 
 export function hintFor(id: string): string | undefined {
