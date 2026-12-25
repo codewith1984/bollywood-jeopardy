@@ -1,0 +1,124 @@
+@import 'tailwindcss';
+
+:root {
+  color-scheme: dark;
+  --bg: #0b0614;
+  --bg-2: #140a22;
+  --gold: #f5c542;
+  --gold-2: #ffe9a3;
+  --magenta: #ff4d8d;
+  --cyan: #5ce1ff;
+  --panel: rgba(255, 255, 255, 0.06);
+  --line: rgba(255, 255, 255, 0.12);
+  --text: #f7f2ff;
+  --muted: #b9a8d4;
+  --team-a: #5ce1ff;
+  --team-b: #ff4d8d;
+  font-family: 'Poppins', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(255, 77, 141, 0.18), transparent 55%),
+    radial-gradient(900px 500px at 90% 0%, rgba(92, 225, 255, 0.12), transparent 50%),
+    radial-gradient(800px 400px at 50% 100%, rgba(245, 197, 66, 0.1), transparent 45%),
+    linear-gradient(180deg, #12081f 0%, var(--bg) 40%, #07040d 100%);
+  color: var(--text);
+}
+
+body::before {
+  content: '';
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+  opacity: 0.04;
+  mix-blend-mode: overlay;
+  z-index: 0;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+h1,
+h2,
+.font-display {
+  font-family: 'Cinzel', Georgia, serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(245, 197, 66, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 24px 4px rgba(245, 197, 66, 0.25);
+  }
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-10vh) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-pop {
+  animation: pop-in 0.35s ease-out both;
+}
+
+.animate-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.cell-btn {
+  transition:
+    transform 0.15s ease,
+    background 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.cell-btn:not(:disabled):hover {
+  transform: translateY(-2px) scale(1.02);
+}
+
+.cell-btn:not(:disabled):active {
+  transform: scale(0.98);
+}

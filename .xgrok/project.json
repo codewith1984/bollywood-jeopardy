@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "setup": "integrated",
+  "languages": [
+    "JavaScript/TypeScript",
+    "TypeScript"
+  ],
+  "stacks": [
+    "Node.js",
+    "TypeScript",
+    "React/Next"
+  ],
+  "markers": [
+    "package.json",
+    "tsconfig.json"
+  ],
+  "packageName": "bollywood-jeopardy",
+  "suggestedRun": "npm run dev",
+  "createdAt": "2026-12-24T22:37:45.545Z",
+  "tool": "xgrok"
+}
