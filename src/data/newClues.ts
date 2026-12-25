@@ -11,7 +11,7 @@ export const NEW_EASY: readonly Clue[] = [
   { id: 'e-new-08', categoryId: 'craft', difficulty: 'easy', value: 300, clue: 'Who directed Animal (2023)?', answer: 'Sandeep Reddy Vanga', accept: ['Sandeep Reddy Vanga', 'Vanga'], tags: ['new'] },
   { id: 'e-new-09', categoryId: 'pairings', difficulty: 'easy', value: 300, clue: '“What Jhumka?” features Ranveer Singh with which actress?', answer: 'Alia Bhatt', accept: ['Alia Bhatt', 'Alia'], tags: ['new'] },
   { id: 'e-new-10', categoryId: 'comedy', difficulty: 'easy', value: 200, clue: 'Kartik Aaryan takes the lead as Rooh Baba in which 2022 sequel?', answer: 'Bhool Bhulaiyaa 2', accept: ['Bhool Bhulaiyaa 2', 'Bhool Bhulaiya 2'], tags: ['new'] },
-  { id: 'e-new-11', categoryId: 'awards', difficulty: 'easy', value: 400, clue: 'Which Kiran Rao film about two brides swapped on a train was India’s 2025 Oscar entry?', answer: 'Laapataa Ladies', accept: ['Laapataa Ladies', 'Lost Ladies'], tags: ['new'] },
+  { id: 'e-new-11', categoryId: 'awards', difficulty: 'easy', value: 400, clue: 'Which Kiran Rao–directed film was selected as India’s official entry for the 2025 Academy Awards?', answer: 'Laapataa Ladies', accept: ['Laapataa Ladies', 'Lost Ladies'], tags: ['new'] },
   { id: 'e-new-12', categoryId: 'music-directors', difficulty: 'easy', value: 500, clue: 'Who composed Animal’s “Arjan Vailly”?', answer: 'Bhupinder Babbal', accept: ['Bhupinder Babbal', 'Babbal'], tags: ['new'] },
 ]
 
@@ -24,24 +24,24 @@ export const NEW_MEDIUM: readonly Clue[] = [
   { id: 'm-new-06', categoryId: 'craft', difficulty: 'medium', value: 500, clue: 'Who directed Dhurandhar (2025)?', answer: 'Aditya Dhar', accept: ['Aditya Dhar'], tags: ['new'] },
   { id: 'm-new-07', categoryId: 'sports-films', difficulty: 'medium', value: 100, clue: 'In Chandu Champion, which actor plays Murlikant Petkar?', answer: 'Kartik Aaryan', accept: ['Kartik Aaryan', 'Kartik'], tags: ['new'] },
   { id: 'm-new-08', categoryId: 'sports-films', difficulty: 'medium', value: 500, clue: 'Ajay Devgn plays football coach S.A. Rahim in which film?', answer: 'Maidaan', accept: ['Maidaan'], tags: ['new'] },
-  { id: 'm-new-09', categoryId: 'dialogues', difficulty: 'medium', value: 400, clue: '“Itni shiddat se maine tumhe paane ki koshish ki hai” is from which SRK film?', answer: 'Om Shanti Om', accept: ['Om Shanti Om'], tags: ['new'] },
+  { id: 'm-new-09', categoryId: 'dialogues', difficulty: 'medium', value: 400, clue: '“Itni shiddat se maine tumhe paane ki koshish ki hai” is from which SRK film?', answer: 'Dilwale Dulhania Le Jayenge', accept: ['DDLJ', 'Dilwale Dulhania Le Jayenge'], tags: ['new'] },
   { id: 'm-new-10', categoryId: 'awards', difficulty: 'medium', value: 300, clue: 'Which 2023 film won Vikrant Massey a National Award for Best Actor?', answer: '12th Fail', accept: ['12th Fail', 'Twelfth Fail'], tags: ['new'] },
   { id: 'm-new-11', categoryId: 'songs', difficulty: 'medium', value: 300, clue: '“Kesariya” is from which 2022 fantasy film?', answer: 'Brahmāstra', accept: ['Brahmāstra', 'Brahmastra'], tags: ['new'] },
   { id: 'm-new-12', categoryId: 'comedy', difficulty: 'medium', value: 300, clue: 'Rajkummar Rao and Shraddha Kapoor first battled a female ghost in which 2018 film?', answer: 'Stree', accept: ['Stree'], tags: ['new'] },
 
   // —— top-up toward 150+ medium ——
-  { id: 'm-new-13', categoryId: 'films', difficulty: 'medium', value: 100, clue: 'Which 2019 Ayushmann film follows a lawyer fighting a caste-linked crime in rural India?', answer: 'Article 15', accept: ['Article 15', 'Article15'], tags: ['new'] },
+  { id: 'm-new-13', categoryId: 'films', difficulty: 'medium', value: 100, clue: 'Which 2019 Ayushmann film follows an IPS officer investigating a caste-linked crime in rural India?', answer: 'Article 15', accept: ['Article 15', 'Article15'], tags: ['new'] },
   { id: 'm-new-14', categoryId: 'songs', difficulty: 'medium', value: 100, clue: '“Apna Time Aayega” is the breakout anthem from which 2019 film?', answer: 'Gully Boy', accept: ['Gully Boy'], tags: ['new'] },
   { id: 'm-new-15', categoryId: 'dialogues', difficulty: 'medium', value: 200, clue: '“Picture abhi baaki hai mere dost” is a signature line from which SRK meta-musical?', answer: 'Om Shanti Om', accept: ['Om Shanti Om'], tags: ['new'] },
-  { id: 'm-new-16', categoryId: 'stars', difficulty: 'medium', value: 100, clue: 'Who played the title role in Queen (2013)?', answer: 'Kangana Ranaut', accept: ['Kangana Ranaut', 'Kangana'], tags: ['new'] },
+  { id: 'm-new-16', categoryId: 'stars', difficulty: 'medium', value: 100, clue: 'Who played the title role in Queen (2014)?', answer: 'Kangana Ranaut', accept: ['Kangana Ranaut', 'Kangana'], tags: ['new'] },
   { id: 'm-new-17', categoryId: 'decades', difficulty: 'medium', value: 200, clue: 'Year of release: 3 Idiots', answer: '2009', accept: ['2009'], tags: ['new'] },
   { id: 'm-new-18', categoryId: 'dance', difficulty: 'medium', value: 400, clue: 'Who choreographed the Oscar-winning “Naatu Naatu”?', answer: 'Prem Rakshith', accept: ['Prem Rakshith', 'Prem Rakshit'], tags: ['new'] },
   { id: 'm-new-19', categoryId: 'awards', difficulty: 'medium', value: 100, clue: 'Which Danny Boyle film set in Mumbai won Best Picture at the Oscars?', answer: 'Slumdog Millionaire', accept: ['Slumdog Millionaire', 'Slumdog'], tags: ['new'] },
   { id: 'm-new-20', categoryId: 'pairings', difficulty: 'medium', value: 500, clue: 'Ranbir Kapoor and Deepika Padukone first shared lead billing in which 2008 romance?', answer: 'Bachna Ae Haseeno', accept: ['Bachna Ae Haseeno'], tags: ['new'] },
   { id: 'm-new-21', categoryId: 'places', difficulty: 'medium', value: 300, clue: 'Most of The Lunchbox’s dabba story unfolds in which city?', answer: 'Mumbai', accept: ['Mumbai', 'Bombay'], tags: ['new'] },
-  { id: 'm-new-22', categoryId: 'comedy', difficulty: 'medium', value: 400, clue: 'Which 2000 cult comedy introduced the characters Circuit and Baburao?', answer: 'Hera Pheri', accept: ['Hera Pheri'], tags: ['new'] },
+  { id: 'm-new-22', categoryId: 'comedy', difficulty: 'medium', value: 400, clue: 'Which 2000 cult comedy introduced Baburao Ganpatrao Apte and the lottery-ticket trio?', answer: 'Hera Pheri', accept: ['Hera Pheri'], tags: ['new'] },
   { id: 'm-new-23', categoryId: 'music-directors', difficulty: 'medium', value: 400, clue: 'Who composed the soundtrack of Rockstar (2011)?', answer: 'A.R. Rahman', accept: ['A.R. Rahman', 'AR Rahman', 'Rahman'], tags: ['new'] },
-  { id: 'm-new-24', categoryId: 'films', difficulty: 'medium', value: 500, clue: 'Which 2015 Dibakar Banerjee anthology segment film includes stories titled “Star”, “Stranger”, and “Painting”?', answer: 'Bombay Talkies', accept: ['Bombay Talkies'], tags: ['new'] },
+  { id: 'm-new-24', categoryId: 'films', difficulty: 'medium', value: 500, clue: 'Which 2013 anthology film celebrating 100 years of Indian cinema includes Dibakar Banerjee’s segment “Star”?', answer: 'Bombay Talkies', accept: ['Bombay Talkies'], tags: ['new'] },
 ]
 
 export const NEW_HARD: readonly Clue[] = [
@@ -59,7 +59,7 @@ export const NEW_HARD: readonly Clue[] = [
   // —— top-up toward 150+ hard ——
   { id: 'h-new-11', categoryId: 'films', difficulty: 'hard', value: 100, clue: 'Which 1953 Bimal Roy classic follows a farmer forced to become a city rickshaw-puller?', answer: 'Do Bigha Zamin', accept: ['Do Bigha Zamin', 'Do Bigha Zameen'], tags: ['new'] },
   { id: 'h-new-12', categoryId: 'films', difficulty: 'hard', value: 200, clue: 'Which 1964 thriller is famous for Lata’s “Lag ja gale”?', answer: 'Woh Kaun Thi?', accept: ['Woh Kaun Thi?', 'Woh Kaun Thi'], tags: ['new'] },
-  { id: 'h-new-13', categoryId: 'songs', difficulty: 'hard', value: 100, clue: 'Who wrote the lyrics of “Waqt ne kiya kya haseen sitam” (Kaagaz Ke Phool)?', answer: 'Sahir Ludhianvi', accept: ['Sahir Ludhianvi', 'Sahir'], tags: ['new'] },
+  { id: 'h-new-13', categoryId: 'songs', difficulty: 'hard', value: 100, clue: 'Who wrote the lyrics of “Waqt ne kiya kya haseen sitam” (Kaagaz Ke Phool)?', answer: 'Kaifi Azmi', accept: ['Kaifi Azmi', 'Kaifi'], tags: ['new'] },
   { id: 'h-new-14', categoryId: 'songs', difficulty: 'hard', value: 200, clue: 'Who sang the classic thumri “In aankhon ki masti” in Umrao Jaan (1981)?', answer: 'Asha Bhosle', accept: ['Asha Bhosle', 'Asha'], tags: ['new'] },
   { id: 'h-new-15', categoryId: 'dialogues', difficulty: 'hard', value: 100, clue: 'In Sholay, who asks “Kitne aadmi the?”', answer: 'Gabbar Singh', accept: ['Gabbar Singh', 'Gabbar'], tags: ['new'] },
   { id: 'h-new-16', categoryId: 'dialogues', difficulty: 'hard', value: 200, clue: '“Rishte mein to hum tumhare baap lagte hain” is from which Amitabh vigilante film?', answer: 'Shahenshah', accept: ['Shahenshah', 'Shehenshah'], tags: ['new'] },

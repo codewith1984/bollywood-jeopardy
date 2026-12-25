@@ -39,7 +39,7 @@ export const CLUE_HINTS: Readonly<Record<string, string>> = {
   // —— easy dialogues ——
   'e-dial-100-a': 'Invisible-hero film’s villain catchphrase end',
   'e-dial-100-b': 'Opposite of “possible”',
-  'e-dial-100-c': 'Gabbar’s body-count question word',
+  'e-dial-100-c': 'Gabbar’s head-count line — missing noun',
   'e-dial-200-a': 'Vicky Kaushal war film; “josh” line',
   'e-dial-200-b': 'Rebirth + film-set meta musical',
   'e-dial-200-c': 'Farhan remake; SRK as crime boss',
@@ -60,15 +60,15 @@ export const CLUE_HINTS: Readonly<Record<string, string>> = {
   'e-stars-200-a': 'Baazigar to K3G leading lady',
   'e-stars-200-b': '“Khush hua” villain actor',
   'e-stars-200-c': 'Sholay’s dreaded dacoit actor',
-  'e-stars-300-a': 'Barfi! / Animal Kapoor',
-  'e-stars-300-b': 'Piku / Cocktail leading lady',
+  'e-stars-300-a': 'Neetu–Rishi’s son; also played Sanju',
+  'e-stars-300-b': 'Om Shanti Om / Padmaavat leading lady',
   'e-stars-300-c': 'Lagaan / Dangal “method” star',
   'e-stars-400-a': 'Solo Europe-trip breakthrough',
   'e-stars-400-b': 'Vicky Donor / Article 15 lead',
-  'e-stars-400-c': 'Rakesh Roshan’s dancer son',
+  'e-stars-400-c': 'Krrish hero; “Greek God” dancer',
   'e-stars-500-a': 'Comeback as shy housewife learning English',
   'e-stars-500-b': 'Long action-comedy nickname from the ’90s',
-  'e-stars-500-c': 'Khalnayak “Dhak Dhak” icon',
+  'e-stars-500-c': 'Beta heartbeat number; Devdas dandiya queen',
 
   // —— easy decades ——
   'e-dec-100-a': 'Mid-90s Yash Raj romance era',
@@ -116,7 +116,7 @@ export const CLUE_HINTS: Readonly<Record<string, string>> = {
   'e-pair-300-b': 'Spy + agent 2011 smash',
   'e-pair-400-a': 'Mughal court historical pair',
   'e-pair-400-b': 'Mumbai rap dream pair',
-  'e-pair-500-a': 'Tramp + heroine golden-age pair era',
+  'e-pair-500-a': 'Barsaat/Awaara jodi; Nehru-decade screen icons',
   'e-pair-500-b': 'Real-life triangle drama of 1981',
 
   // —— easy places ——
@@ -190,8 +190,8 @@ export const CLUE_HINTS: Readonly<Record<string, string>> = {
   'e-new-08': 'Ranbir violent-family 2023 director',
   'e-new-09': 'Rocky aur Rani dance hook-step partner',
   'e-new-10': 'Rooh Baba horror-comedy sequel',
-  'e-new-11': 'Two brides swapped on a train',
-  'e-new-12': 'Punjabi battle anthem in Animal',
+  'e-new-11': 'Train-bride swap comedy; official Oscar submission',
+  'e-new-12': 'Animal battle anthem; Punjabi folk-energy credit',
 
   // —— medium films ——
   'm-films-100-a': 'Dhanbad coal; “Keh ke lunga” energy',
@@ -368,7 +368,7 @@ export const CLUE_HINTS: Readonly<Record<string, string>> = {
   'm-new-06': 'Uri director’s 2025 spy-crime film',
   'm-new-07': 'Paralympian swimmer biopic lead',
   'm-new-08': 'Indian football coach period drama',
-  'm-new-09': 'Rebirth romance; “shiddat” monologue film',
+  'm-new-09': 'Mustard-field SRK–Kajol classic; “shiddat” monologue',
   'm-new-10': 'Same UPSC struggle National Award film',
   'm-new-11': 'Ranbir–Alia fantasy; blue-orange love song film',
   'm-new-12': 'Chanderi ghost rules; first film before sequel',
@@ -381,9 +381,9 @@ export const CLUE_HINTS: Readonly<Record<string, string>> = {
   'm-new-19': 'Danny Boyle; Mumbai quiz kid Best Picture',
   'm-new-20': 'Ranbir–Deepika first lead romance together',
   'm-new-21': 'Wrong dabba city; dabbawala network',
-  'm-new-22': 'Lottery ticket; Circuit + Baburao origin film',
+  'm-new-22': 'Lottery ticket; Baburao + Raju + Shyam trio',
   'm-new-23': 'Jordan rock-star album composer',
-  'm-new-24': '100 years of Hindi cinema anthology (2013)',
+  'm-new-24': 'Centenary shorts; Dibakar’s “Star” segment',
 
   // —— hard films ——
   'h-films-100-a': 'Same Jai–Veeru–Gabbar classic',
@@ -430,7 +430,7 @@ export const CLUE_HINTS: Readonly<Record<string, string>> = {
   'h-stars-300-b': 'Bhansali’s drunken aristocrat 2002',
   'h-stars-400-a': 'Same “khush hua” villain',
   'h-stars-400-b': 'Deaf-blind Michelle actress',
-  'h-stars-500-a': 'Dev Anand as Raju the tourist guide',
+  'h-stars-500-a': 'Navketan classic; Raju the guide opposite Waheeda',
   'h-stars-500-b': 'Phoolan Devi actress',
 
   // —— hard craft ——
@@ -554,8 +554,8 @@ export const CLUE_HINTS: Readonly<Record<string, string>> = {
   'h-new-10': 'Amar Akbar Anthony composer duo',
   'h-new-11': 'Bimal Roy; farmer becomes city rickshaw-puller',
   'h-new-12': 'Lata classic; haunted-woman thriller 1964',
-  'h-new-13': 'Kaagaz Ke Phool; “waqt ne kiya” poet',
-  'h-new-14': 'Umrao Jaan thumri; Asha classic',
+  'h-new-13': 'Garam Hawa poet; progressive-writers generation',
+  'h-new-14': 'Rekha courtesan classic; not Lata on this thumri',
   'h-new-15': 'Sholay dacoit; body-count question',
   'h-new-16': 'Masked vigilante; “baap lagte hain” line film',
   'h-new-17': 'Sholay’s khaki-clad dacoit actor',

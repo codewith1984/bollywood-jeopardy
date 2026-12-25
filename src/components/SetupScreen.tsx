@@ -172,7 +172,11 @@ export function SetupScreen({ session, initialConfig, onStart, onSignOut }: Prop
               • <strong className="text-white">Picks next</strong> chooses a cell
             </li>
             <li>
-              • Teams answer out loud → host <strong className="text-white">Reveals</strong>
+              • Big text on the cell is the <strong className="text-white">Clue</strong> (question)
+            </li>
+            <li>
+              • Teams answer out loud → host can tap <strong className="text-cyan-200">Show hint</strong>{' '}
+              if stuck, then <strong className="text-white">Reveal answer</strong>
             </li>
             <li>
               • Then one tap: <strong className="text-white">Correct</strong> /{' '}
@@ -181,7 +185,10 @@ export function SetupScreen({ session, initialConfig, onStart, onSignOut }: Prop
             </li>
             <li>• Wrong costs half the cell and can go negative · Undo fixes a mis-tap</li>
             <li>• Turns alternate · scores resume if you refresh this tab</li>
-            <li>• Key: R reveal (plain R only — Cmd/Ctrl+R still refreshes)</li>
+            <li>
+              • Keys: <strong className="text-cyan-200">H</strong> hint ·{' '}
+              <strong className="text-white">R</strong> reveal · Esc back (Cmd/Ctrl+R still refreshes)
+            </li>
           </ul>
         </div>
       </div>

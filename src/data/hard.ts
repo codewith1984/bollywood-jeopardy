@@ -94,7 +94,7 @@ export const HARD_CLUES: readonly Clue[] = [
   { id: 'h-awards-300-a', categoryId: 'awards', difficulty: 'hard', value: 300, clue: 'Who directed the National Award-winning hard-hitting Bandit Queen?', answer: 'Shekhar Kapur', accept: ['Shekhar Kapur'], tags: ['national'] },
   { id: 'h-awards-300-b', categoryId: 'awards', difficulty: 'hard', value: 300, clue: 'Which actress received wide best-actress praise for Queen?', answer: 'Kangana Ranaut', accept: ['Kangana Ranaut'], tags: ['kangana'] },
   { id: 'h-awards-400-a', categoryId: 'awards', difficulty: 'hard', value: 400, clue: 'Which film about a lunchbox mix-up became an international awards circuit favourite (2013)?', answer: 'The Lunchbox', accept: ['The Lunchbox'], tags: ['irrfan'] },
-  { id: 'h-awards-400-b', categoryId: 'awards', difficulty: 'hard', value: 400, clue: 'Which 2003 Bhardwaj film adapts Macbeth with Irrfan Khan in the lead?', answer: 'Maqbool', accept: ['Maqbool'], tags: ['vb'] },
+  { id: 'h-awards-400-b', categoryId: 'awards', difficulty: 'hard', value: 400, clue: 'Which 2004 Bhardwaj film adapts Macbeth with Irrfan Khan in the lead?', answer: 'Maqbool', accept: ['Maqbool'], tags: ['vb'] },
   { id: 'h-awards-500-a', categoryId: 'awards', difficulty: 'hard', value: 500, clue: 'Which 1957 film starring Nargis is India’s Oscar-nominated classic about a mother’s struggle?', answer: 'Mother India', accept: ['Mother India'], tags: ['oscar'] },
   { id: 'h-awards-500-b', categoryId: 'awards', difficulty: 'hard', value: 500, clue: 'Who was the first recipient of the Dadasaheb Phalke Award?', answer: 'Devika Rani', accept: ['Devika Rani'], tags: ['phalke'] },
 
@@ -106,7 +106,7 @@ export const HARD_CLUES: readonly Clue[] = [
   { id: 'h-pair-300-a', categoryId: 'pairings', difficulty: 'hard', value: 300, clue: 'Amitabh and Rekha’s much-discussed 1981 love-triangle film with Jaya?', answer: 'Silsila', accept: ['Silsila'], tags: ['amitabh'] },
   { id: 'h-pair-300-b', categoryId: 'pairings', difficulty: 'hard', value: 300, clue: 'Rajesh Khanna and Sharmila Tagore — which 1969 classic romance?', answer: 'Aradhana', accept: ['Aradhana'], tags: ['classic'] },
   { id: 'h-pair-400-a', categoryId: 'pairings', difficulty: 'hard', value: 400, clue: 'Naseeruddin Shah and Deepti Naval co-starred in which 1983 middle-class drama by Sai Paranjpye?', answer: 'Katha', accept: ['Katha'], tags: ['parallel'] },
-  { id: 'h-pair-400-b', categoryId: 'pairings', difficulty: 'hard', value: 400, clue: 'Irrfan and Tabu led which 2003 underworld Macbeth adaptation?', answer: 'Maqbool', accept: ['Maqbool'], tags: ['vb'] },
+  { id: 'h-pair-400-b', categoryId: 'pairings', difficulty: 'hard', value: 400, clue: 'Irrfan and Tabu led which 2004 underworld Macbeth adaptation?', answer: 'Maqbool', accept: ['Maqbool'], tags: ['vb'] },
   { id: 'h-pair-500-a', categoryId: 'pairings', difficulty: 'hard', value: 500, clue: 'Meena Kumari and Raaj Kumar are central to which 1972 courtesan classic?', answer: 'Pakeezah', accept: ['Pakeezah'], tags: ['classic'] },
   { id: 'h-pair-500-b', categoryId: 'pairings', difficulty: 'hard', value: 500, clue: 'Balraj Sahni and Nirupa Roy appear in which 1953 neorealist classic about land loss?', answer: 'Do Bigha Zamin', accept: ['Do Bigha Zamin'], tags: ['classic'] },
 
@@ -141,7 +141,7 @@ export const HARD_CLUES: readonly Clue[] = [
   { id: 'h-sp-200-b', categoryId: 'sports-films', difficulty: 'hard', value: 200, clue: 'Lagaan’s villagers challenge the British at which sport?', answer: 'Cricket', accept: ['Cricket'], tags: ['aamir'] },
   { id: 'h-sp-300-a', categoryId: 'sports-films', difficulty: 'hard', value: 300, clue: 'Saala Khadoos is primarily about which sport?', answer: 'Boxing', accept: ['Boxing'], tags: ['sports'] },
   { id: 'h-sp-300-b', categoryId: 'sports-films', difficulty: 'hard', value: 300, clue: 'Who directed Chak De! India?', answer: 'Shimit Amin', accept: ['Shimit Amin'], tags: ['srk'] },
-  { id: 'h-sp-400-a', categoryId: 'sports-films', difficulty: 'hard', value: 400, clue: 'Iqbal’s young cricketer lives with which disability?', answer: 'Hearing impairment', accept: ['Deaf', 'hearing impaired', 'hearing impairment', 'mute'], tags: ['sports'] },
+  { id: 'h-sp-400-a', categoryId: 'sports-films', difficulty: 'hard', value: 400, clue: 'Iqbal’s young cricketer lives with which disability?', answer: 'Hearing impairment', accept: ['Deaf', 'hearing impaired', 'hearing impairment', 'deafness'], tags: ['sports'] },
   { id: 'h-sp-400-b', categoryId: 'sports-films', difficulty: 'hard', value: 400, clue: 'Which 2018 Akshay film dramatizes India’s first post-independence Olympic hockey title run?', answer: 'Gold', accept: ['Gold'], tags: ['akshay'] },
   { id: 'h-sp-500-a', categoryId: 'sports-films', difficulty: 'hard', value: 500, clue: 'Soorma is a biopic of which hockey player?', answer: 'Sandeep Singh', accept: ['Sandeep Singh'], tags: ['sports'] },
   { id: 'h-sp-500-b', categoryId: 'sports-films', difficulty: 'hard', value: 500, clue: 'Who plays boxing coach Adi in Saala Khadoos?', answer: 'R. Madhavan', accept: ['Madhavan', 'R Madhavan', 'R. Madhavan'], tags: ['sports'] },
