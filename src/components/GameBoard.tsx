@@ -1,6 +1,8 @@
 import { CATEGORY_MAP } from '../data/categories'
-import type { BoardCell, GameState } from '../types'
+import type { BoardCell, ClueValue, GameState } from '../types'
 import { ScoreBoard } from './ScoreBoard'
+
+const VALUE_ORDER: ClueValue[] = [100, 200, 300, 400, 500]
 
 type Props = {
   state: GameState
@@ -11,6 +13,29 @@ type Props = {
   onUndo?: () => void
 }
 
+/**
+ * Party flow: play one value tier at a time (100 → 200 → 300 → …).
+ * Returns the lowest value that still has an open cell.
+ */
+function currentValueRow(board: GameState['board']): ClueValue | null {
+  for (const value of VALUE_ORDER) {
+    if (board.some((cat) => cat.cells.some((cell) => cell.value === value && !cell.opened))) {
+      return value
+    }
+  }
+  return null
+}
+
+function openLeftInRow(board: GameState['board'], value: ClueValue): number {
+  let left = 0
+  for (const cat of board) {
+    for (const cell of cat.cells) {
+      if (cell.value === value && !cell.opened) left += 1
+    }
+  }
+  return left
+}
+
 export function GameBoard({
   state,
   onSelect,
@@ -19,6 +44,14 @@ export function GameBoard({
   canUndo = false,
   onUndo,
 }: Props) {
+  const activeValue = currentValueRow(state.board)
+  const openLeft = activeValue == null ? 0 : openLeftInRow(state.board, activeValue)
+  const rowTotal = state.board.length
+  const nextValue =
+    activeValue == null
+      ? null
+      : VALUE_ORDER[VALUE_ORDER.indexOf(activeValue) + 1] ?? null
+
   const requestNewBoard = () => {
     if (
       window.confirm(
@@ -69,6 +102,19 @@ export function GameBoard({
         )}
       </div>
 
+      {activeValue != null && (
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-2 rounded-2xl border border-[var(--gold)]/25 bg-[var(--gold)]/10 px-4 py-2.5 text-center">
+          <p className="text-sm font-bold tracking-wide text-[var(--gold-2)] sm:text-base">
+            Now playing · {activeValue} pts
+          </p>
+          <span className="hidden text-white/25 sm:inline">·</span>
+          <p className="text-xs text-white/70 sm:text-sm">
+            {openLeft} of {rowTotal} left
+            {nextValue != null ? ` · next unlocks ${nextValue}` : ' · final row'}
+          </p>
+        </div>
+      )}
+
       <div className="mt-5 overflow-x-auto pb-4">
         <div
           className="grid min-w-[720px] gap-2"
@@ -76,6 +122,11 @@ export function GameBoard({
         >
           {state.board.map((cat) => {
             const blurb = cat.blurb ?? CATEGORY_MAP[cat.id]?.blurb ?? ''
+            const cell =
+              activeValue == null
+                ? undefined
+                : cat.cells.find((c) => c.value === activeValue)
+
             return (
               <div key={cat.id} className="flex flex-col gap-2">
                 <div className="flex min-h-[5.25rem] flex-col items-center justify-center rounded-xl border border-[var(--gold)]/30 bg-gradient-to-b from-[var(--gold)]/20 to-black/40 px-2 py-2.5 text-center">
@@ -88,24 +139,20 @@ export function GameBoard({
                     </p>
                   ) : null}
                 </div>
-                {cat.cells.map((cell) => {
-                  const opened = cell.opened
-                  return (
-                    <button
-                      key={`${cat.id}-${cell.value}-${cell.clue.id}`}
-                      type="button"
-                      disabled={opened || state.phase === 'clue'}
-                      onClick={() => onSelect(cell)}
-                      className={`cell-btn flex h-16 items-center justify-center rounded-xl border text-xl font-bold sm:h-20 sm:text-2xl ${
-                        opened
-                          ? 'cursor-default border-white/5 bg-black/40 text-white/20'
-                          : 'border-cyan-300/20 bg-gradient-to-b from-[#1c3a66] to-[#0b1b33] text-[var(--gold-2)] hover:border-[var(--gold)]/50'
-                      }`}
-                    >
-                      {opened ? '—' : cell.value}
-                    </button>
-                  )
-                })}
+                {cell ? (
+                  <button
+                    type="button"
+                    disabled={cell.opened || state.phase === 'clue'}
+                    onClick={() => onSelect(cell)}
+                    className={`cell-btn flex h-20 items-center justify-center rounded-xl border text-2xl font-bold sm:h-24 sm:text-3xl ${
+                      cell.opened
+                        ? 'cursor-default border-white/5 bg-black/40 text-white/20'
+                        : 'border-cyan-300/20 bg-gradient-to-b from-[#1c3a66] to-[#0b1b33] text-[var(--gold-2)] hover:border-[var(--gold)]/50'
+                    }`}
+                  >
+                    {cell.opened ? '—' : cell.value}
+                  </button>
+                ) : null}
               </div>
             )
           })}
@@ -113,7 +160,8 @@ export function GameBoard({
       </div>
 
       <p className="mt-2 text-center text-[11px] text-[var(--muted)]">
-        “Picks next” chooses a cell · 30s timer · host reveals · then Correct / Half / Wrong
+        Play 100 first · finish the row to unlock 200 · then 300 · host reveals · Correct / Half /
+        Wrong
       </p>
     </div>
   )
