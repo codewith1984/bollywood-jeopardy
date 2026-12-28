@@ -113,8 +113,7 @@ export function GameBoard({
       </div>
 
       <p className="mt-2 text-center text-[11px] text-[var(--muted)]">
-        “Picks next” chooses a cell · 30s timer · one hidden Daily Double · host reveals · then
-        Correct / Half / Wrong
+        “Picks next” chooses a cell · 30s timer · host reveals · then Correct / Half / Wrong
       </p>
     </div>
   )

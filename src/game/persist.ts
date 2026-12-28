@@ -66,9 +66,8 @@ function parseCell(value: unknown): BoardCell | null {
   if (typeof clue.categoryId !== 'string' || typeof clue.difficulty !== 'string') return null
   if (typeof clue.value !== 'number') return null
   const cell = value as BoardCell
-  // Normalize optional Daily Double flag from older snapshots.
-  if (value.dailyDouble === true) cell.dailyDouble = true
-  else if ('dailyDouble' in cell) delete cell.dailyDouble
+  // Drop legacy Daily Double flag from older snapshots (bonus scoring removed).
+  if ('dailyDouble' in cell) delete (cell as { dailyDouble?: boolean }).dailyDouble
   return cell
 }
 

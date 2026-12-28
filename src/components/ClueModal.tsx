@@ -21,24 +21,14 @@ export function ClueModal({ state, onReveal, onHint, onScore, onCancel }: Props)
   const cell = state.active
   const [secondsLeft, setSecondsLeft] = useState(TIMER_SECONDS)
   const buzzedRef = useRef(false)
-  const ddPlayedRef = useRef(false)
   const clueId = cell?.clue.id
 
-  // Reset timer + DD sting whenever a new clue opens.
+  // Reset timer whenever a new clue opens.
   useEffect(() => {
     if (!clueId) return
     setSecondsLeft(TIMER_SECONDS)
     buzzedRef.current = false
-    ddPlayedRef.current = false
   }, [clueId])
-
-  // Daily Double fanfare once per open.
-  useEffect(() => {
-    if (!cell?.dailyDouble || ddPlayedRef.current) return
-    ddPlayedRef.current = true
-    unlockAudio()
-    playSound('dailyDouble')
-  }, [cell])
 
   // 30s countdown while answer is hidden.
   useEffect(() => {
@@ -123,9 +113,8 @@ export function ClueModal({ state, onReveal, onHint, onScore, onCancel }: Props)
 
   if (!cell) return null
 
-  const isDailyDouble = Boolean(cell.dailyDouble)
-  const face = cell.value
-  const full = isDailyDouble ? face * 2 : face
+  // Face value only — no Daily Double / bonus multiplier.
+  const full = cell.value
   const half = halfPoints(full)
   const wrong = wrongPenalty(full)
   const categoryName = CATEGORY_MAP[cell.categoryId]?.name ?? cell.categoryId
@@ -188,15 +177,7 @@ export function ClueModal({ state, onReveal, onHint, onScore, onCancel }: Props)
               {categoryName}
             </p>
             <p className="text-lg font-bold tracking-wide text-[var(--gold)] sm:text-xl md:text-2xl">
-              {isDailyDouble ? (
-                <>
-                  <span className="text-[var(--magenta)]">Daily Double</span>
-                  <span className="mx-2 text-white/30">·</span>
-                  {full} pts <span className="text-sm font-semibold opacity-70">(2×{face})</span>
-                </>
-              ) : (
-                <>{full} pts</>
-              )}
+              {full} pts
             </p>
             <p className="mt-1 text-sm font-semibold sm:text-base" style={{ color: pickerColor }}>
               {pickerName} picked this cell
@@ -247,18 +228,6 @@ export function ClueModal({ state, onReveal, onHint, onScore, onCancel }: Props)
                 Time’s up — host can still reveal & score
               </p>
             )}
-          </div>
-        )}
-
-        {isDailyDouble && (
-          <div className="mt-4 rounded-2xl border border-[var(--magenta)]/40 bg-[var(--magenta)]/15 px-4 py-3 text-center">
-            <p className="text-xs font-bold tracking-[0.25em] text-[var(--magenta)] uppercase sm:text-sm">
-              Daily Double
-            </p>
-            <p className="mt-1 text-sm text-white/80 sm:text-base">
-              This cell is worth <strong className="text-[var(--gold-2)]">double</strong> — Correct
-              +{full}, Half +{half}, Wrong {wrong}
-            </p>
           </div>
         )}
 

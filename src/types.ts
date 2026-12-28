@@ -42,8 +42,6 @@ export type BoardCell = {
   value: ClueValue
   clue: Clue
   opened: boolean
-  /** One hidden Daily Double per board — face value still shows on the grid. */
-  dailyDouble?: boolean
 }
 
 export type BoardCategory = {

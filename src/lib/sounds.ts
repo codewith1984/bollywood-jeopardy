@@ -12,7 +12,6 @@ export type SoundName =
   | 'reveal'
   | 'buzzer'
   | 'winner'
-  | 'dailyDouble'
   | 'tick'
 
 let sharedCtx: AudioContext | null = null
@@ -124,11 +123,6 @@ export function playSound(name: SoundName): void {
           beep(ctx, { freq, duration: 0.22, type: 'triangle', gain: 0.12, when: t + i * 0.14 })
         })
         beep(ctx, { freq: 1318.5, duration: 0.45, type: 'sine', gain: 0.1, when: t + 0.55 })
-        break
-      case 'dailyDouble':
-        beep(ctx, { freq: 196, duration: 0.15, type: 'square', gain: 0.09, when: t })
-        beep(ctx, { freq: 392, duration: 0.15, type: 'square', gain: 0.1, when: t + 0.14 })
-        beep(ctx, { freq: 587.33, duration: 0.28, type: 'triangle', gain: 0.14, when: t + 0.28 })
         break
       case 'tick':
         beep(ctx, { freq: 880, duration: 0.04, type: 'square', gain: 0.04, when: t })

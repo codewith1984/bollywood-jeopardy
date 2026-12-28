@@ -133,27 +133,11 @@ export function buildBoard(difficulty: Difficulty): {
   }
 
   const shuffled = shuffle(board)
-  placeDailyDouble(shuffled)
 
   const boardSeed = boardSeedFromIds(seedIds)
   rememberClueIds(seedIds)
 
   return { board: shuffled, boardSeed }
-}
-
-/** Exactly one hidden Daily Double on a random cell (prefer mid/high values). */
-function placeDailyDouble(board: BoardCategory[]): void {
-  const candidates: BoardCell[] = []
-  for (const cat of board) {
-    for (const cell of cat.cells) {
-      cell.dailyDouble = false
-      if (cell.value >= 200) candidates.push(cell)
-    }
-  }
-  const pool = candidates.length > 0 ? candidates : board.flatMap((c) => c.cells)
-  if (pool.length === 0) return
-  const pick = pool[Math.floor(Math.random() * pool.length)]
-  if (pick) pick.dailyDouble = true
 }
 
 function normalizeAnswer(text: string): string {
