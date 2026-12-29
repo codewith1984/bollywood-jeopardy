@@ -55,7 +55,6 @@ export function createSetupState(partial?: Partial<GameConfig>): GameState {
     control: 'A',
     active: null,
     answerRevealed: false,
-    hintRevealed: false,
     awaitingContinue: false,
     boardSeed: '',
     openedCount: 0,
@@ -82,7 +81,6 @@ export function startGame(config: GameConfig): GameState {
     control: 'A',
     active: null,
     answerRevealed: false,
-    hintRevealed: false,
     awaitingContinue: false,
     boardSeed,
     openedCount: 0,
@@ -121,7 +119,6 @@ function closeCell(state: GameState, cell: BoardCell): GameState {
     openedCount,
     active: null,
     answerRevealed: false,
-    hintRevealed: false,
     awaitingContinue: false,
     phase: finished ? 'finished' : 'playing',
   }
@@ -134,7 +131,6 @@ export function selectCell(state: GameState, cell: BoardCell): GameState {
     phase: 'clue',
     active: cell,
     answerRevealed: false,
-    hintRevealed: false,
     awaitingContinue: false,
   }
 }
@@ -148,23 +144,12 @@ export function revealAnswer(state: GameState): GameState {
 }
 
 /**
- * Host shows an optional hint when both teams are stuck (before answer reveal).
- * Only works when the active clue has a `hint` string.
- */
-export function revealHint(state: GameState): GameState {
-  if (state.phase !== 'clue' || !state.active || state.answerRevealed) return state
-  const hint = state.active.clue.hint?.trim()
-  if (!hint) return state
-  return { ...state, hintRevealed: true }
-}
-
-/**
  * Back out of a wrong cell tap before reveal. Cell stays closed; no score change.
  * After reveal, host must score (or Nobody) — cancel is blocked.
  */
 export function cancelClue(s: GameState): GameState {
   return s.phase === 'clue' && !s.answerRevealed
-    ? { ...s, phase: 'playing', active: null, hintRevealed: false }
+    ? { ...s, phase: 'playing', active: null }
     : s
 }
 

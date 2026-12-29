@@ -9,15 +9,13 @@ const TIMER_SECONDS = 30
 type Props = {
   state: GameState
   onReveal: () => void
-  /** Optional host hint when both teams are stuck. */
-  onHint: () => void
   /** One tap: apply score and return to the board. */
   onScore: (awards: ClueAwards) => void
   /** Wrong tap: close clue before reveal without opening the cell. */
   onCancel: () => void
 }
 
-export function ClueModal({ state, onReveal, onHint, onScore, onCancel }: Props) {
+export function ClueModal({ state, onReveal, onScore, onCancel }: Props) {
   const cell = state.active
   const [secondsLeft, setSecondsLeft] = useState(TIMER_SECONDS)
   const buzzedRef = useRef(false)
@@ -74,19 +72,6 @@ export function ClueModal({ state, onReveal, onHint, onScore, onCancel }: Props)
         onReveal()
         return
       }
-      // H: optional host hint before answer reveal.
-      if (
-        e.key.toLowerCase() === 'h' &&
-        !state.answerRevealed &&
-        !state.hintRevealed &&
-        Boolean(cell.clue.hint?.trim())
-      ) {
-        e.preventDefault()
-        unlockAudio()
-        playSound('tick')
-        onHint()
-        return
-      }
       // Escape / Backspace: leave before reveal without scoring.
       if (
         (e.key === 'Escape' || e.key === 'Backspace') &&
@@ -101,15 +86,7 @@ export function ClueModal({ state, onReveal, onHint, onScore, onCancel }: Props)
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [
-    cell,
-    state.answerRevealed,
-    state.hintRevealed,
-    state.awaitingContinue,
-    onReveal,
-    onHint,
-    onCancel,
-  ])
+  }, [cell, state.answerRevealed, state.awaitingContinue, onReveal, onCancel])
 
   if (!cell) return null
 
@@ -124,8 +101,6 @@ export function ClueModal({ state, onReveal, onHint, onScore, onCancel }: Props)
     nextPicker(state.control) === 'A' ? state.teamA.name : state.teamB.name
   const canScore = state.answerRevealed
   const canCancel = !state.answerRevealed && !state.awaitingContinue
-  const hintText = cell.clue.hint?.trim() || ''
-  const canShowHint = Boolean(hintText) && !state.answerRevealed && !state.hintRevealed
   const timerActive = !state.answerRevealed
   const timerUrgent = timerActive && secondsLeft <= 5
   const timerPct = Math.max(0, Math.min(100, (secondsLeft / TIMER_SECONDS) * 100))
@@ -134,13 +109,6 @@ export function ClueModal({ state, onReveal, onHint, onScore, onCancel }: Props)
     unlockAudio()
     playSound('reveal')
     onReveal()
-  }
-
-  const handleHint = () => {
-    if (!canShowHint) return
-    unlockAudio()
-    playSound('tick')
-    onHint()
   }
 
   const handleCancel = () => {
@@ -256,62 +224,19 @@ export function ClueModal({ state, onReveal, onHint, onScore, onCancel }: Props)
             </div>
           ) : (
             <div className="mx-auto mt-8 flex w-full max-w-2xl flex-col gap-3">
-              {state.hintRevealed && hintText ? (
-                <div className="rounded-2xl border border-cyan-400/30 bg-cyan-400/10 p-4 sm:p-5">
-                  <p className="text-center text-xs font-bold tracking-widest text-cyan-300 uppercase sm:text-sm">
-                    Host hint
-                  </p>
-                  <p className="mt-2 text-center text-base font-semibold text-white/90 sm:text-lg md:text-xl">
-                    {hintText}
-                  </p>
-                </div>
-              ) : (
-                <p className="text-center text-xs text-[var(--muted)] sm:text-sm">
-                  Teams stuck? Use <strong className="text-cyan-200">Hint</strong> first, then{' '}
-                  <strong className="text-[var(--gold-2)]">Reveal answer</strong> when you need to
-                  score.
-                </p>
-              )}
+              <p className="text-center text-xs text-[var(--muted)] sm:text-sm">
+                Teams answer out loud. Host hits{' '}
+                <strong className="text-[var(--gold-2)]">Reveal answer</strong> when ready to
+                score.
+              </p>
 
-              {/* Hint + Reveal always side-by-side so hosts never miss Hint */}
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <button
-                  type="button"
-                  onClick={handleHint}
-                  disabled={!canShowHint}
-                  title={
-                    !hintText
-                      ? 'No host hint for this clue'
-                      : state.hintRevealed
-                        ? 'Hint already shown'
-                        : 'Show a nudge without naming the answer'
-                  }
-                  className={`rounded-2xl border px-5 py-4 text-base font-bold transition sm:text-lg ${
-                    canShowHint
-                      ? 'border-cyan-400/45 bg-cyan-400/15 text-cyan-100 hover:bg-cyan-400/25'
-                      : state.hintRevealed && hintText
-                        ? 'cursor-default border-cyan-400/20 bg-cyan-400/5 text-cyan-200/70'
-                        : 'cursor-not-allowed border-white/10 bg-white/5 text-white/35'
-                  }`}
-                >
-                  {state.hintRevealed && hintText
-                    ? 'Hint shown'
-                    : hintText
-                      ? (
-                          <>
-                            Show hint <span className="opacity-70">(H)</span>
-                          </>
-                        )
-                      : 'No hint'}
-                </button>
-                <button
-                  type="button"
-                  onClick={handleReveal}
-                  className="rounded-2xl border border-[var(--gold)]/45 bg-[var(--gold)]/20 px-5 py-4 text-base font-bold text-[var(--gold-2)] hover:bg-[var(--gold)]/30 sm:text-lg"
-                >
-                  Reveal answer <span className="opacity-70">(R)</span>
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={handleReveal}
+                className="w-full rounded-2xl border border-[var(--gold)]/45 bg-[var(--gold)]/20 px-5 py-4 text-base font-bold text-[var(--gold-2)] hover:bg-[var(--gold)]/30 sm:text-lg"
+              >
+                Reveal answer <span className="opacity-70">(R)</span>
+              </button>
 
               {canCancel && (
                 <button
@@ -323,8 +248,7 @@ export function ClueModal({ state, onReveal, onHint, onScore, onCancel }: Props)
                 </button>
               )}
               <p className="text-center text-[11px] tracking-wide text-white/40 sm:text-xs">
-                Host keys · <span className="text-cyan-200/80">H</span> hint ·{' '}
-                <span className="text-[var(--gold-2)]/80">R</span> reveal · Esc back
+                Host keys · <span className="text-[var(--gold-2)]/80">R</span> reveal · Esc back
               </p>
             </div>
           )}

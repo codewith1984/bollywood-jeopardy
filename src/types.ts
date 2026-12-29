@@ -25,8 +25,6 @@ export type Clue = {
   value: ClueValue
   clue: string
   answer: string
-  /** Optional host hint when both teams are stuck (does not name the answer). */
-  hint?: string
   accept?: string[]
   tags?: string[]
 }
@@ -72,8 +70,6 @@ export type GameState = {
   control: TeamId
   active: BoardCell | null
   answerRevealed: boolean
-  /** Host showed the optional hint for the active clue. */
-  hintRevealed: boolean
   /** Clue finished — answer shown, waiting for host to continue. */
   awaitingContinue: boolean
   boardSeed: string

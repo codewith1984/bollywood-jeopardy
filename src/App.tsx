@@ -17,7 +17,6 @@ import {
   finishClueWithAwards,
   newGame,
   revealAnswer,
-  revealHint,
   selectCell,
   startGame,
   type ClueAwards,
@@ -167,11 +166,6 @@ export default function App() {
     setState((s) => revealAnswer(s))
   }, [])
 
-  /** Optional host hint when both teams are stuck (before answer reveal). */
-  const handleHint = useCallback(() => {
-    setState((s) => revealHint(s))
-  }, [])
-
   /** Wrong cell tap: back to board before reveal (cell stays closed). */
   const handleCancelClue = useCallback(() => {
     setState((s) => cancelClue(s))
@@ -273,7 +267,6 @@ export default function App() {
         <ClueModal
           state={state}
           onReveal={handleReveal}
-          onHint={handleHint}
           onScore={handleScore}
           onCancel={handleCancelClue}
         />
