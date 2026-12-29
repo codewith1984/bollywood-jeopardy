@@ -169,7 +169,12 @@ export function SetupScreen({ session, initialConfig, onStart, onSignOut }: Prop
           <p className="mb-2 font-semibold tracking-wide text-white uppercase">How it plays</p>
           <ul className="space-y-1">
             <li>
-              • <strong className="text-white">Picks next</strong> chooses a cell
+              • Play <strong className="text-white">100 first</strong>, finish the row, then unlock
+              200 → 300 → 400 → 500
+            </li>
+            <li>
+              • <strong className="text-white">Picks next</strong> chooses an open cell in the
+              current row
             </li>
             <li>
               • Big text on the cell is the <strong className="text-white">Clue</strong> (question)

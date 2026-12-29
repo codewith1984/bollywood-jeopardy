@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "typecheck": "tsc -b --pretty false",
     "test": "node scripts/verify-logic.mjs",
-    "verify": "node scripts/verify-logic.mjs"
+    "verify": "node scripts/verify-logic.mjs",
+    "audit": "node scripts/final-audit.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

@@ -216,11 +216,18 @@ export function ClueModal({ state, onReveal, onScore, onCancel }: Props) {
               <p className="mt-2 text-center text-2xl font-semibold text-[var(--gold-2)] sm:text-3xl md:text-4xl">
                 {cell.clue.answer}
               </p>
-              {cell.clue.accept && cell.clue.accept.length > 0 && (
-                <p className="mt-3 text-center text-sm text-[var(--muted)] sm:text-base">
-                  Also accept: {cell.clue.accept.join(' · ')}
-                </p>
-              )}
+              {(() => {
+                const primary = cell.clue.answer.trim().toLowerCase()
+                const alts = (cell.clue.accept ?? []).filter(
+                  (a) => a.trim().toLowerCase() !== primary,
+                )
+                if (alts.length === 0) return null
+                return (
+                  <p className="mt-3 text-center text-sm text-[var(--muted)] sm:text-base">
+                    Also accept: {alts.join(' · ')}
+                  </p>
+                )
+              })()}
             </div>
           ) : (
             <div className="mx-auto mt-8 flex w-full max-w-2xl flex-col gap-3">

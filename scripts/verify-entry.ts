@@ -1,13 +1,4 @@
-import { EASY_CLUES } from '../src/data/easy'
-import { MEDIUM_CLUES } from '../src/data/medium'
-import { HARD_CLUES } from '../src/data/hard'
-import { NEW_EASY, NEW_HARD, NEW_MEDIUM } from '../src/data/newClues'
-import { CATEGORIES, CATEGORY_MAP } from '../src/data/categories'
-
-/** Full live banks (base + newClues), matching getCluesForDifficulty. */
-const EASY_BANK = [...EASY_CLUES, ...NEW_EASY] as const
-const MEDIUM_BANK = [...MEDIUM_CLUES, ...NEW_MEDIUM] as const
-const HARD_BANK = [...HARD_CLUES, ...NEW_HARD] as const
+import { CATEGORIES, CATEGORY_MAP, getCluesForDifficulty } from '../src/data'
 import { buildBoard } from '../src/game/buildBoard'
 import {
   applyClueAwards,
@@ -32,6 +23,11 @@ import {
   writePersistedGame,
 } from '../src/game/persist'
 import type { Clue, ClueValue, Difficulty } from '../src/types'
+
+/** Full live banks — must match src/data/index.ts getCluesForDifficulty. */
+const EASY_BANK = getCluesForDifficulty('easy')
+const MEDIUM_BANK = getCluesForDifficulty('medium')
+const HARD_BANK = getCluesForDifficulty('hard')
 
 const VALUES: ClueValue[] = [100, 200, 300, 400, 500]
 
@@ -412,9 +408,9 @@ function testBoardDifficultyAlignment() {
 
 function testValuePoolDepth() {
   for (const [name, clues] of [
-    ['easy', EASY_CLUES],
-    ['medium', MEDIUM_CLUES],
-    ['hard', HARD_CLUES],
+    ['easy', EASY_BANK],
+    ['medium', MEDIUM_BANK],
+    ['hard', HARD_BANK],
   ] as const) {
     for (const v of VALUES) {
       const n = clues.filter((c) => c.value === v).length
@@ -440,9 +436,9 @@ function testFreshnessAcrossGames() {
 export function run() {
   console.log('Categories:', CATEGORIES.map((c) => c.id).join(', '))
   const issues = [
-    ...analyzeBank('easy', EASY_CLUES),
-    ...analyzeBank('medium', MEDIUM_CLUES),
-    ...analyzeBank('hard', HARD_CLUES),
+    ...analyzeBank('easy', EASY_BANK),
+    ...analyzeBank('medium', MEDIUM_BANK),
+    ...analyzeBank('hard', HARD_BANK),
   ]
   if (issues.length) {
     console.error('\nBANK ISSUES:')
